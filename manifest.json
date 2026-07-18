@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "offer加速器public",
+  "version": "1.0.0",
+  "description": "开源的招聘表单一键智能填充插件。首次使用粘贴简历原文，AI 自动解析为结构化数据；采用 ActiveTab 模式，无需预设域名，支持 Workday、Greenhouse、Moka 等任意招聘系统。不含任何个人信息。",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "offer加速器public"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

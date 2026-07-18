@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>offer加速器public</title>
+  </head>
+  <body>
+    <div class="popup">
+      <header class="topbar">
+        <div class="brand">🚀 offer加速器public</div>
+        <button id="settingsToggle" class="icon-btn" title="设置">⚙️</button>
+      </header>
+
+      <!-- 首次使用引导（简历为空时显示） -->
+      <section id="onboarding" class="onboarding hidden">
+        <div class="ob-title">👋 首次使用，三步开始</div>
+        <ol class="ob-steps">
+          <li>点右上角 ⚙️ 打开设置，填入你的<b>智谱 AI API Key</b></li>
+          <li>在「简历原文」框<b>粘贴你的简历文本</b>（PDF/Word 里全选复制即可）</li>
+          <li>点<b>「🤖 AI 解析简历」</b>，自动生成结构化数据，之后即可一键填表</li>
+        </ol>
+        <button id="onboardingOpen" class="primary-btn">打开设置，开始配置</button>
+      </section>
+
+      <section id="settingsPanel" class="settings-panel hidden">
+        <label class="lbl">智谱 AI API Key</label>
+        <input id="apiKey" type="password" placeholder="请填写你的智谱 AI API Key" autocomplete="off" />
+        <a class="key-link" href="https://open.bigmodel.cn/usercenter/apikeys" target="_blank" rel="noopener">→ 前往智谱开放平台免费获取 API Key</a>
+
+        <label class="lbl">简历原文（首次使用：粘贴后点下方按钮 AI 解析）</label>
+        <textarea id="rawResume" class="resume-area" placeholder="把你的简历文本粘贴到这里……（姓名、联系方式、教育、实习/工作、项目等）"></textarea>
+        <button id="parseResumeBtn" class="ai-btn">🤖 AI 解析简历并生成数据</button>
+        <div id="parseStatus" class="ai-status"></div>
+
+        <label class="lbl">简历 JSON（AI 解析结果，可手动修改）</label>
+        <textarea id="resumeJson" class="resume-area" spellcheck="false"></textarea>
+        <button id="saveSettings" class="primary-btn">保存设置</button>
+      </section>
+
+      <section class="ai-section">
+        <div class="status-line">
+          <span>已扫描字段：<b id="fieldCount">0</b></span>
+          <button id="rescanBtn" class="link-btn">重新扫描</button>
+        </div>
+        <button id="aiFillBtn" class="ai-btn">🤖 AI 智能识别并填充</button>
+        <button id="keywordFillBtn" class="kw-btn">🔑 按关键词填充（免 API）</button>
+        <div id="aiStatus" class="ai-status"></div>
+        <div id="scanStatus" class="scan-status"></div>
+        <div class="hint">
+          提示：手动插入前，请先关闭弹窗、在网页上点击目标输入框（脚本会常驻当前页面），再打开本插件点击对应字段的「插入到当前焦点」。
+        </div>
+      </section>
+
+      <section class="cards-section">
+        <h3 class="section-title">🎓 教育经历</h3>
+        <div id="eduCards" class="cards"></div>
+
+        <h3 class="section-title">💼 实习 / 项目经历</h3>
+        <div id="intCards" class="cards"></div>
+
+        <h3 class="section-title">📝 自定义插入组件</h3>
+        <div id="customCards" class="cards"></div>
+        <button id="addCustomCard" class="add-card-btn">➕ 新增自定义卡片（如「项目经历」）</button>
+      </section>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
